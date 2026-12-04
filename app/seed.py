@@ -1,4 +1,9 @@
+"""Command-line commands for setting up the database.
 
+    flask --app app init-db   create empty tables (removes any existing data)
+    flask --app app seed      recreate the tables and fill them with sample data
+
+All sample data is synthetic: the people, emails and equipment are made up.
 """
 
 import os
