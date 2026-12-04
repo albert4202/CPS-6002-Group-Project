@@ -12,6 +12,7 @@ maintenance for different types of users.
 
 - **Python 3.10 or newer**
 - **Flask**: web framework
+- **Flask-SQLAlchemy** and **SQLite**: database
 - **pytest** and **pytest-cov**: automated tests and code coverage
 - **ruff**: linter (checks code for errors and style problems)
 - **GitHub Actions**: continuous integration (CI)
@@ -36,7 +37,25 @@ pip install -r requirements-dev.txt
 cp .env.example .env
 ```
 
-Then open `.env` and replace the `SECRET_KEY` value with a long random string.
+Then open `.env` and:
+
+- replace the `SECRET_KEY` value with a long random string
+- set `SEED_PASSWORD` to a password of your choice for the sample users
+
+## Create the database with sample data
+
+```
+flask --app app seed
+```
+
+This (re)creates the SQLite database in the `instance/` folder and fills it
+with synthetic sample data: 5 users, 10 pieces of equipment, bookings, fault
+reports and maintenance tasks. It lists the sample users' emails; they all use
+the `SEED_PASSWORD` from your `.env`. Run it again at any time to reset the data.
+
+To create empty tables instead: `flask --app app init-db`.
+
+The tables are described in `docs/data-model.md`.
 
 ## Run the application
 
@@ -81,12 +100,15 @@ Test results (`junit.xml`) and coverage reports are saved as a downloadable
 .github/workflows/   CI configuration (GitHub Actions)
 app/                 application code
   __init__.py        application factory (create_app)
+  extensions.py      database connection (Flask-SQLAlchemy)
+  models.py          database tables
+  seed.py            init-db and seed commands, synthetic sample data
   routes.py          general pages (home, health check)
   templates/         HTML templates
   static/            CSS
 tests/               automated tests
   conftest.py        shared test fixtures
-docs/                planning and evidence (AI use log, test plan, risk register)
+docs/                planning and evidence (AI use log, data model, test plan, risk register)
 config.py            settings, read from environment variables
 ruff.toml            linter settings
 ```
