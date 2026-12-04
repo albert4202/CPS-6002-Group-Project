@@ -14,11 +14,13 @@ instance/
 *.db
 *.sqlite3
 
-# Test and coverage output
+# Test, lint and coverage output
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 coverage.xml
+reports/
 
 # Editors and OS files
 .vscode/
