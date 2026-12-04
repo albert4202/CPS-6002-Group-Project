@@ -1,0 +1,382 @@
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:49:8
+   |
+48 | def seed_sample_data(password):
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+   |        ^^^
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:49:12
+   |
+48 | def seed_sample_data(password):
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+   |            ^^^^^^^^^
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:49:22
+   |
+48 | def seed_sample_data(password):
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+   |                      ^^^^^
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |
+
+invalid-syntax: Expected `,`, found identifier
+  --> app\seed.py:49:73
+   |
+48 | def seed_sample_data(password):
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+   |                                                                         ^^^^^
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |
+
+invalid-syntax: Expected an identifier
+  --> app\seed.py:49:79
+   |
+48 | def seed_sample_data(password):
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+   |                                                                               ^
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |
+
+invalid-syntax: Unexpected indentation
+  --> app\seed.py:51:1
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   | ^^^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:51:11
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |           ^^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:51:15
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |               ^^^^^^^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:51:24
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |                        ^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:51:27
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |                           ^^^^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Expected `,`, found identifier
+  --> app\seed.py:51:37
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |                                     ^^^^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Expected `,`, found identifier
+  --> app\seed.py:51:53
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |                                                     ^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Expected `,`, found identifier
+  --> app\seed.py:51:56
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |                                                        ^^^^^^^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Expected `,`, found identifier
+  --> app\seed.py:51:65
+   |
+49 |     """Add synthetic users, equipment, bookings, faults and maintenance tasks.
+50 |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+   |                                                                 ^^^^^^^
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+53 |     """
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:13
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |             ^^^^^^^^^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:25
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                         ^^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:30
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                              ^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:33
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                 ^^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Compound statements are not allowed on the same line as simple statements
+  --> app\seed.py:52:38
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                      ^^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Expected the start of an expression after `with` keyword
+  --> app\seed.py:52:42
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                          ^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:52
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                                    ^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:56
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                                        ^^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:61
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                                             ^^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:66
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                                                  ^^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+  --> app\seed.py:52:71
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                                                       ^^^^^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: Expected an identifier
+  --> app\seed.py:52:77
+   |
+51 |     Dates are relative to today, so there is always an upcoming booking and an
+52 |     overdue maintenance task to test with. Returns how many rows were added.
+   |                                                                             ^
+53 |     """
+54 |     today = date.today()
+   |
+
+invalid-syntax: missing closing quote in string literal
+   --> app\seed.py:53:5
+    |
+ 51 |       Dates are relative to today, so there is always an upcoming booking and an
+ 52 |       overdue maintenance task to test with. Returns how many rows were added.
+ 53 | /     """
+ 54 | |     today = date.today()
+ 55 | |
+ 56 | |     def at(days_from_today, hour, minute=0):
+ 57 | |         return datetime.combine(today + timedelta(days=days_from_today), time(hour, minute))
+ 58 | |
+ 59 | |     # Users: one admin, two technicians, two academic staff
+ 60 | |     users = {}
+ 61 | |     for key, name, email, role in [
+ 62 | |         ("admin", "Alex Morgan", "admin@lab.example", "admin"),
+ 63 | |         ("tech1", "Sam Patel", "sam.patel@lab.example", "technician"),
+ 64 | |         ("tech2", "Jordan Lee", "jordan.lee@lab.example", "technician"),
+ 65 | |         ("staff1", "Dr Priya Shah", "priya.shah@lab.example", "staff"),
+ 66 | |         ("staff2", "Dr Tom Fischer", "tom.fischer@lab.example", "staff"),
+ 67 | |     ]:
+ 68 | |         user = User(name=name, email=email, role=role)
+ 69 | |         user.set_password(password)
+ 70 | |         users[key] = user
+ 71 | |     db.session.add_all(users.values())
+ 72 | |
+ 73 | |     # Equipment across four labs
+ 74 | |     equipment = {}
+ 75 | |     for tag, name, description, location, status in [
+ 76 | |         ("MIC-001", "Compound microscope", "Brightfield, 4x to 100x objectives",
+ 77 | |          "Biology Lab 2.14", "available"),
+ 78 | |         ("MIC-002", "Fluorescence microscope", "LED fluorescence, three filter sets",
+ 79 | |          "Biology Lab 2.14", "under_maintenance"),
+ 80 | |         ("INC-001", "CO2 incubator", "170 litre, 5% CO2",
+ 81 | |          "Biology Lab 2.14", "available"),
+ 82 | |         ("CEN-001", "Benchtop centrifuge", "Up to 15,000 rpm",
+ 83 | |          "Chemistry Lab 1.02", "available"),
+ 84 | |         ("SPEC-001", "UV-Vis spectrophotometer", "190 to 1100 nm",
+ 85 | |          "Chemistry Lab 1.02", "booked"),
+ 86 | |         ("BAL-001", "Analytical balance", "0.1 mg readability",
+ 87 | |          "Chemistry Lab 1.02", "available"),
+ 88 | |         ("OSC-001", "Digital oscilloscope", "4 channels, 200 MHz",
+ 89 | |          "Physics Lab G.05", "available"),
+ 90 | |         ("OSC-002", "Digital oscilloscope", "4 channels, 200 MHz",
+ 91 | |          "Physics Lab G.05", "out_of_service"),
+ 92 | |         ("PSU-001", "Bench power supply", "0 to 30 V, 0 to 5 A",
+ 93 | |          "Physics Lab G.05", "available"),
+ 94 | |         ("PRN-001", "3D printer", "FDM, 250 x 210 x 210 mm build volume",
+ 95 | |          "Engineering Workshop", "available"),
+ 96 | |     ]:
+ 97 | |         equipment[tag] = Equipment(
+ 98 | |             asset_tag=tag, name=name, description=description,
+ 99 | |             location=location, status=status,
+100 | |         )
+101 | |     db.session.add_all(equipment.values())
+102 | |
+103 | |     bookings = [
+104 | |         Booking(equipment=equipment["SPEC-001"], user=users["staff1"],
+105 | |                 start_time=at(0, 10), end_time=at(0, 12), purpose="Absorbance practical"),
+106 | |         Booking(equipment=equipment["MIC-001"], user=users["staff2"],
+107 | |                 start_time=at(1, 9), end_time=at(1, 11), purpose="Cell biology teaching"),
+108 | |         Booking(equipment=equipment["OSC-001"], user=users["staff1"],
+109 | |                 start_time=at(2, 14), end_time=at(2, 16), purpose="Signals lab"),
+110 | |         Booking(equipment=equipment["PRN-001"], user=users["staff2"],
+111 | |                 start_time=at(3, 13), end_time=at(3, 17), purpose="Prototype parts",
+112 | |                 status="cancelled"),
+113 | |     ]
+114 | |     db.session.add_all(bookings)
+115 | |
+116 | |     faults = [
+117 | |         FaultReport(equipment=equipment["OSC-002"], reported_by=users["staff2"],
+118 | |                     title="No signal on channel 2",
+119 | |                     description="Channel 2 shows a flat line with a known-good probe.",
+120 | |                     severity="high", status="open"),
+121 | |         FaultReport(equipment=equipment["MIC-002"], reported_by=users["staff1"],
+122 | |                     title="Lamp flickering",
+123 | |                     description="Fluorescence lamp flickers after about 10 minutes.",
+124 | |                     severity="medium", status="in_progress"),
+125 | |         FaultReport(equipment=equipment["CEN-001"], reported_by=users["staff1"],
+126 | |                     title="Lid sensor error",
+127 | |                     description="Error E3 on start-up; cleared after reseating the lid.",
+128 | |                     severity="low", status="resolved", resolved_at=at(-2, 15)),
+129 | |     ]
+130 | |     db.session.add_all(faults)
+131 | |
+132 | |     tasks = [
+133 | |         MaintenanceTask(equipment=equipment["MIC-002"], technician=users["tech1"],
+134 | |                         description="Replace fluorescence lamp",
+135 | |                         due_date=today + timedelta(days=3), status="in_progress"),
+136 | |         MaintenanceTask(equipment=equipment["CEN-001"], technician=users["tech2"],
+137 | |                         description="Annual safety service",
+138 | |                         due_date=today - timedelta(days=5), status="scheduled"),
+139 | |         MaintenanceTask(equipment=equipment["INC-001"], technician=None,
+140 | |                         description="Calibrate CO2 sensor",
+141 | |                         due_date=today + timedelta(days=10), status="scheduled"),
+142 | |         MaintenanceTask(equipment=equipment["BAL-001"], technician=users["tech1"],
+143 | |                         description="Calibration check",
+144 | |                         due_date=today - timedelta(days=20), status="completed",
+145 | |                         completed_at=at(-21, 11)),
+146 | |     ]
+147 | |     db.session.add_all(tasks)
+148 | |
+149 | |     db.session.commit()
+150 | |
+151 | |     return {
+152 | |         "users": len(users),
+153 | |         "equipment": len(equipment),
+154 | |         "bookings": len(bookings),
+155 | |         "fault reports": len(faults),
+156 | |         "maintenance tasks": len(tasks),
+157 | |     }
+    | |______^
+
+Found 27 errors.
