@@ -1,5 +1,7 @@
 # Laboratory Equipment and Maintenance Management System
 
+[![CI](https://github.com/arslanahmadsami/CPS-6002-Group-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/arslanahmadsami/CPS-6002-Group-Project/actions/workflows/ci.yml)
+
 CPS6002 Software Testing and Quality Assurance, Assessment 2.
 
 This web application is the **system under test** for our group's software
@@ -11,6 +13,8 @@ maintenance for different types of users.
 - **Python 3.10 or newer**
 - **Flask**: web framework
 - **pytest** and **pytest-cov**: automated tests and code coverage
+- **ruff**: linter (checks code for errors and style problems)
+- **GitHub Actions**: continuous integration (CI)
 
 ## Setup
 
@@ -54,9 +58,27 @@ With a coverage report:
 pytest --cov=app --cov-report=term-missing
 ```
 
+## Run the linter
+
+```
+ruff check .
+```
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every pull request into `main` and every
+push to `main`:
+
+1. **Lint**: `ruff check .`
+2. **Tests**: `pytest` with coverage (runs only if linting passes)
+
+Test results (`junit.xml`) and coverage reports are saved as a downloadable
+`test-reports` artifact on each run, under the repository's **Actions** tab.
+
 ## Project structure
 
 ```
+.github/workflows/   CI configuration (GitHub Actions)
 app/                 application code
   __init__.py        application factory (create_app)
   routes.py          general pages (home, health check)
@@ -66,6 +88,7 @@ tests/               automated tests
   conftest.py        shared test fixtures
 docs/                planning and evidence (AI use log, test plan, risk register)
 config.py            settings, read from environment variables
+ruff.toml            linter settings
 ```
 
 ## Data and secrets
