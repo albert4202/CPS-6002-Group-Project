@@ -13,6 +13,8 @@ maintenance for different types of users.
 - **Python 3.10 or newer**
 - **Flask**: web framework
 - **Flask-SQLAlchemy** and **SQLite**: database
+- **Flask-Login**: logging in and out
+- **Flask-WTF**: protection against cross-site request forgery (CSRF) on forms
 - **pytest** and **pytest-cov**: automated tests and code coverage
 - **ruff**: linter (checks code for errors and style problems)
 - **GitHub Actions**: continuous integration (CI)
@@ -65,6 +67,21 @@ flask --app app run --debug
 
 Open http://127.0.0.1:5000 in a browser. Press `Ctrl+C` to stop it.
 
+## Log in
+
+Run `flask --app app seed` first. Then log in with any sample user and the
+`SEED_PASSWORD` from your `.env`:
+
+| Email | Role |
+|---|---|
+| admin@lab.example | admin |
+| sam.patel@lab.example | technician |
+| jordan.lee@lab.example | technician |
+| priya.shah@lab.example | staff |
+| tom.fischer@lab.example | staff |
+
+What each role can do is listed in `docs/requirements.md` (R6.2).
+
 ## Run the tests
 
 ```
@@ -100,15 +117,19 @@ Test results (`junit.xml`) and coverage reports are saved as a downloadable
 .github/workflows/   CI configuration (GitHub Actions)
 app/                 application code
   __init__.py        application factory (create_app)
-  extensions.py      database connection (Flask-SQLAlchemy)
+  extensions.py      Flask extensions (database, login manager, CSRF protection)
   models.py          database tables
+  permissions.py     who can do what (one table of role permissions)
+  auth.py            log in and log out
+  users.py           user management (admins only)
+  errors.py          error pages
   seed.py            init-db and seed commands, synthetic sample data
   routes.py          general pages (home, health check)
   templates/         HTML templates
   static/            CSS
 tests/               automated tests
   conftest.py        shared test fixtures
-docs/                planning and evidence (AI use log, data model, test plan, risk register)
+docs/                requirements, data model, AI use log, test design and evidence
 config.py            settings, read from environment variables
 ruff.toml            linter settings
 ```
