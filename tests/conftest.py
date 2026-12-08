@@ -8,7 +8,7 @@ import pytest
 
 from app import create_app
 from app.extensions import db
-from app.models import Equipment, User
+from app.models import Booking, Equipment, User
 from config import TestConfig
 
 # Password for the test users below. It only exists inside the temporary
@@ -72,6 +72,24 @@ def equipment(app):
         created[status] = item
     db.session.commit()
     return created
+
+
+@pytest.fixture
+def make_booking(app):
+    """Create a booking directly in the database (skipping the booking rules).
+
+    Use inside a test as: make_booking(item, user, start, end)
+    or make_booking(item, user, start, end, status="cancelled").
+    Useful for setting up an existing booking before testing a clash.
+    """
+
+    def _make(item, user, start, end, status="active"):
+        booking = Booking(equipment=item, user=user, start_time=start, end_time=end, status=status)
+        db.session.add(booking)
+        db.session.commit()
+        return booking
+
+    return _make
 
 
 @pytest.fixture

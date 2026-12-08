@@ -38,6 +38,8 @@ In the code, this table is `PERMISSIONS` in `app/permissions.py`.
 - R2.4 A booking must not overlap another active booking for the same equipment. Starting exactly when another ends is allowed.
 - R2.5 Only equipment with status "available" or "booked" can be booked.
 - R2.6 Users can cancel their own bookings; admins can cancel any booking. Cancelled bookings no longer block that time.
+- R2.7 A booking starts and ends on the same day. The purpose is optional and at most 200 characters.
+- R2.8 Admins see all bookings; technicians and staff see only their own.
 
 ## R5 Equipment status
 

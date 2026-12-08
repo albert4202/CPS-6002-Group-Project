@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Book equipment | Lab Equipment System{% endblock %}
+
+{% block content %}
+  <h1>Book equipment</h1>
+
+  {% if errors %}
+    <div class="error-summary" role="alert" data-testid="booking-errors">
+      <p class="error">The booking could not be made:</p>
+      <ul>
+        {% for error in errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <p>Bookings start and end on the same day and can be up to 8 hours long.</p>
+
+  <form method="post" novalidate data-testid="new-booking-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="field">
+      <label for="equipment_id">Equipment</label>
+      <select id="equipment_id" name="equipment_id">
+        <option value="">Choose equipment</option>
+        {% for item in equipment %}
+          <option value="{{ item.id }}" {% if form.equipment_id == item.id|string %}selected{% endif %}>
+            {{ item.asset_tag }} {{ item.name }} ({{ item.location }})
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="date">Date</label>
+      <input type="date" id="date" name="date" value="{{ form.date }}">
+    </div>
+
+    <div class="field">
+      <label for="start_time">Start time</label>
+      <input type="time" id="start_time" name="start_time" value="{{ form.start_time }}">
+    </div>
+
+    <div class="field">
+      <label for="end_time">End time</label>
+      <input type="time" id="end_time" name="end_time" value="{{ form.end_time }}">
+    </div>
+
+    <div class="field">
+      <label for="purpose">Purpose (optional, up to 200 characters)</label>
+      <input type="text" id="purpose" name="purpose" value="{{ form.purpose }}">
+    </div>
+
+    <button type="submit" id="create-booking-submit">Book</button>
+    <a href="{{ url_for('bookings.list_bookings') }}">Cancel</a>
+  </form>
+{% endblock %}
