@@ -14,6 +14,7 @@ reporting (R7) and data management (R8) are added as those features are built.
 - R6.3 A logged-in user without permission gets "403 Forbidden". A user who is not logged in is sent to the login page.
 - R6.4 A wrong email or password shows the same message: "Invalid email or password".
 - R6.5 Admins can add users. Name: required, at most 100 characters. Email: valid format, at most 120 characters, not already used. Role: admin, technician or staff. Password: at least 8 characters.
+- R6.6 After 5 failed logins in a row for the same account, that account cannot log in for 15 minutes, even with the correct password. The login page shows "This account is temporarily locked. Try again later." A successful login resets the count. (Added after review finding: issue #7.)
 
 | Action | Admin | Technician | Staff | Not logged in |
 |---|---|---|---|---|
@@ -51,3 +52,8 @@ In the code, this table is `PERMISSIONS` in `app/permissions.py`.
   - out_of_service to under_maintenance
 - R5.3 Any other change, including to the same status, is rejected with a message.
 - R5.4 Only admins and technicians can change status.
+
+## R8 Data management (security and audit)
+
+- R8.1 Status changes, bookings, cancellations, user creation and logins are recorded in a lasting audit trail showing who did what and when. (Added after review finding)
+- R8.2 Logs must not contain the full email address or password typed at login. (Added after review finding)
