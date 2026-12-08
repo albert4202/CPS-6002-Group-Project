@@ -17,6 +17,9 @@
         {% if can('view_equipment') %}
           <li><a href="{{ url_for('status.list_status') }}" data-testid="nav-status">Equipment status</a></li>
         {% endif %}
+        {% if can('book_equipment') %}
+          <li><a href="{{ url_for('bookings.list_bookings') }}" data-testid="nav-bookings">Bookings</a></li>
+        {% endif %}
         {% if can('manage_users') %}
           <li><a href="{{ url_for('users.list_users') }}" data-testid="nav-users">Users</a></li>
         {% endif %}

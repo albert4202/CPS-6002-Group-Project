@@ -199,3 +199,11 @@ td {
 .status-booked { background: #eef2f8; }
 .status-under_maintenance { background: #fff4e5; }
 .status-out_of_service { background: #fdecee; }
+
+/* ---------- Booking form errors ---------- */
+
+.error-summary {
+  border: 3px solid #b00020;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}

@@ -21,6 +21,7 @@ def create_app(config_class=Config):
 
     from app import models  # noqa: F401  (registers the tables with SQLAlchemy)
     from app.auth import bp as auth_bp
+    from app.booking import bp as bookings_bp
     from app.errors import register_error_handlers
     from app.permissions import can
     from app.routes import bp as main_bp
@@ -32,6 +33,7 @@ def create_app(config_class=Config):
     app.register_blueprint(auth_bp)
     app.register_blueprint(users_bp)
     app.register_blueprint(status_bp)
+    app.register_blueprint(bookings_bp)
     register_error_handlers(app)
     register_commands(app)
 

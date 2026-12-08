@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Bookings | Lab Equipment System{% endblock %}
+
+{% block content %}
+  <h1>{% if can('cancel_any_booking') %}All bookings{% else %}My bookings{% endif %}</h1>
+
+  <p><a href="{{ url_for('bookings.new_booking') }}" class="button" data-testid="new-booking-link">Book equipment</a></p>
+
+  {% if bookings %}
+    <table data-testid="bookings-table">
+      <caption>Bookings, newest first</caption>
+      <thead>
+        <tr>
+          <th scope="col">Equipment</th>
+          <th scope="col">Date</th>
+          <th scope="col">Time</th>
+          {% if can('cancel_any_booking') %}<th scope="col">Booked by</th>{% endif %}
+          <th scope="col">Purpose</th>
+          <th scope="col">Status</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+          <tr data-testid="booking-row-{{ booking.id }}">
+            <td>{{ booking.equipment.asset_tag }} {{ booking.equipment.name }}</td>
+            <td>{{ booking.start_time.strftime('%d %b %Y') }}</td>
+            <td>{{ booking.start_time.strftime('%H:%M') }} to {{ booking.end_time.strftime('%H:%M') }}</td>
+            {% if can('cancel_any_booking') %}<td>{{ booking.user.name }}</td>{% endif %}
+            <td>{{ booking.purpose }}</td>
+            <td data-testid="booking-status-{{ booking.id }}">{{ booking.status }}</td>
+            <td>
+              {% if booking.status == 'active' %}
+                <form method="post" action="{{ url_for('bookings.cancel_booking', booking_id=booking.id) }}"
+                      class="inline-form">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" data-testid="cancel-booking-{{ booking.id }}">Cancel</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p data-testid="no-bookings">There are no bookings yet.</p>
+  {% endif %}
+{% endblock %}
