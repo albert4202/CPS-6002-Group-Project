@@ -1,0 +1,220 @@
+# Test cases: roles, booking and status
+
+## Techniques used and why
+
+| Technique | Used for | Why |
+|---|---|---|
+| Decision table | Role permissions (R6.2) | Many role and action combinations; each combination is one rule to test |
+| Equivalence partitioning (EP) | Add user form (R6.5); which equipment can be booked (R2.5) | Inputs fall into groups that should behave the same; one test per group |
+| Boundary value analysis (BVA) | Field lengths (R6.5, R2.7); booking times (R2.2 to R2.4) | Defects cluster at limits, so each limit is tested just below, on and just above |
+| State transition | Equipment status (R5.2, R5.3) | Status is a state machine; every allowed and every refused change is tested |
+| Security / error guessing | IDOR, CSRF, open redirect, tampering, information disclosure | Threats from the STRIDE threat model |
+
+## A. Decision table: role permissions (R6.2)
+
+Unit level: `can(user, action)` in `app/permissions.py`. Automated test: `tests/unit/test_permissions_unit.py`.
+
+| Test ID | Risk | Role | Action | Expected | Result |
+|---|---|---|---|---|---|
+| TC-R-01 | R-01 | admin | view_equipment | Allowed | |
+| TC-R-02 | R-01 | admin | manage_equipment | Allowed | |
+| TC-R-03 | R-01 | admin | change_status | Allowed | |
+| TC-R-04 | R-01 | admin | book_equipment | Allowed | |
+| TC-R-05 | R-01 | admin | cancel_own_booking | Allowed | |
+| TC-R-06 | R-01 | admin | cancel_any_booking | Allowed | |
+| TC-R-07 | R-01 | admin | report_fault | Allowed | |
+| TC-R-08 | R-01 | admin | manage_maintenance | Allowed | |
+| TC-R-09 | R-01 | admin | view_reports | Allowed | |
+| TC-R-10 | R-01 | admin | manage_users | Allowed | |
+| TC-R-11 | R-01 | technician | view_equipment | Allowed | |
+| TC-R-12 | R-01 | technician | manage_equipment | Refused | |
+| TC-R-13 | R-01 | technician | change_status | Allowed | |
+| TC-R-14 | R-01 | technician | book_equipment | Allowed | |
+| TC-R-15 | R-01 | technician | cancel_own_booking | Allowed | |
+| TC-R-16 | R-01 | technician | cancel_any_booking | Refused | |
+| TC-R-17 | R-01 | technician | report_fault | Allowed | |
+| TC-R-18 | R-01 | technician | manage_maintenance | Allowed | |
+| TC-R-19 | R-01 | technician | view_reports | Allowed | |
+| TC-R-20 | R-01 | technician | manage_users | Refused | |
+| TC-R-21 | R-01 | staff | view_equipment | Allowed | |
+| TC-R-22 | R-01 | staff | manage_equipment | Refused | |
+| TC-R-23 | R-01 | staff | change_status | Refused | |
+| TC-R-24 | R-01 | staff | book_equipment | Allowed | |
+| TC-R-25 | R-01 | staff | cancel_own_booking | Allowed | |
+| TC-R-26 | R-01 | staff | cancel_any_booking | Refused | |
+| TC-R-27 | R-01 | staff | report_fault | Allowed | |
+| TC-R-28 | R-01 | staff | manage_maintenance | Refused | |
+| TC-R-29 | R-01 | staff | view_reports | Refused | |
+| TC-R-30 | R-01 | staff | manage_users | Refused | |
+| TC-R-31 | R-02 | not logged in | every action | Refused | |
+| TC-R-32 | R-01 | admin | an unknown action name | Refused (fail closed) | |
+
+## B. EP and BVA: Add user form (R6.5)
+
+Unit level: `validate_new_user()` in `app/users.py`. Boundaries: name 1 to 100 characters; email at most 120 characters; password at least 8 characters. Automated test: `tests/unit/test_user_validation_unit.py`.
+
+| Test ID | Risk | Field | Test data | Technique | Expected | Result |
+|---|---|---|---|---|---|---|
+| TC-U-01 | R-08 | Name | Empty | BVA (0) | Refused: "Name is required." | |
+| TC-U-02 | R-08 | Name | Spaces only | EP (blank) | Refused: "Name is required." | |
+| TC-U-03 | R-08 | Name | 1 character | BVA (min) | Accepted | |
+| TC-U-04 | R-08 | Name | 100 characters | BVA (max) | Accepted | |
+| TC-U-05 | R-08 | Name | 101 characters | BVA (max + 1) | Refused: "Name must be at most 100 characters." | |
+| TC-U-06 | R-06, R-08 | Password | 7 characters | BVA (min - 1) | Refused: "Password must be at least 8 characters." | |
+| TC-U-07 | R-06, R-08 | Password | 8 characters | BVA (min) | Accepted | |
+| TC-U-08 | R-08 | Email | `not-an-email` | EP (invalid format) | Refused: "Enter a valid email address." | |
+| TC-U-09 | R-08 | Email | `new.user@test.example` | EP (valid) | Accepted | |
+| TC-U-10 | R-08 | Email | An email that already exists | EP (duplicate) | Refused: "A user with this email already exists." | |
+| TC-U-11 | R-08 | Email | An existing email in different capitals | EP (duplicate) | Refused: "A user with this email already exists." | |
+| TC-U-12 | R-08 | Email | Valid email, 120 characters | BVA (max) | Accepted | |
+| TC-U-13 | R-08 | Email | Valid email, 121 characters | BVA (max + 1) | Refused: "Enter a valid email address." | |
+| TC-U-14 | R-08 | Role | `technician` | EP (valid) | Accepted | |
+| TC-U-15 | R-09 | Role | `superadmin` | EP (invalid) | Refused: "Choose a valid role." | |
+| TC-U-16 | R-09 | Role | Empty | EP (invalid) | Refused: "Choose a valid role." | |
+| TC-U-17 | R-12 | Stored password | A user saved with a known password | Security | The stored value is not the password, and the password check accepts it | |
+
+## C. BVA: booking times (R2.2 to R2.4, R2.6)
+
+Unit level: `overlaps()` and `booking_errors()` in `app/booking.py`, with a fixed "now" of 9 Dec 2026 09:00. Bookings are on 10 Dec 2026. Precondition for C-01 to C-07: an active booking from 10:00 to 11:00. Automated test: `tests/unit/test_booking_rules_unit.py`.
+
+| Test ID | Risk | Requirement | Test data | Expected | Result |
+|---|---|---|---|---|---|
+| TC-B-01 | R-14 | R2.4 | 11:00 to 12:00 (touching after) | Accepted | |
+| TC-B-02 | R-14 | R2.4 | 09:00 to 10:00 (touching before) | Accepted | |
+| TC-B-03 | R-13 | R2.4 | 10:59 to 12:00 (1 minute overlap at the end) | Refused: "already booked" | |
+| TC-B-04 | R-13 | R2.4 | 09:00 to 10:01 (1 minute overlap at the start) | Refused: "already booked" | |
+| TC-B-05 | R-13 | R2.4 | 10:00 to 11:00 (identical) | Refused: "already booked" | |
+| TC-B-06 | R-13 | R2.4 | 09:00 to 12:00 (contains the existing booking) | Refused: "already booked" | |
+| TC-B-07 | R-13 | R2.4 | 10:15 to 10:45 (inside the existing booking) | Refused: "already booked" | |
+| TC-B-08 | R-15 | R2.3 | 09:00 to 17:00 (exactly 8 hours, no other booking) | Accepted | |
+| TC-B-09 | R-15 | R2.3 | 09:00 to 17:01 (8 hours 1 minute) | Refused: "A booking can be at most 8 hours long." | |
+| TC-B-10 | R-16 | R2.2 | 10:00 to 10:00 (zero length) | Refused: "The end time must be after the start time." | |
+| TC-B-11 | R-16 | R2.2 | 11:00 to 10:00 (end before start) | Refused: "The end time must be after the start time." | |
+| TC-B-12 | R-16 | R2.2 | Start exactly "now" (9 Dec 09:00) | Refused: "The start time must be in the future." | |
+| TC-B-13 | R-16 | R2.2 | Start "now" + 1 minute | Accepted | |
+| TC-B-14 | R-16 | R2.2 | Start the day before "now" | Refused: "The start time must be in the future." | |
+| TC-B-15 | R-18 | R2.6 | A cancelled booking 13:00 to 14:00 exists; new booking 13:00 to 14:00 | Accepted | |
+
+## D. EP: which equipment can be booked (R2.5)
+
+Unit level for D-01 to D-04 (`booking_errors()`); integration level for D-05 (booking form).
+
+| Test ID | Risk | Equipment status / test | Expected | Automated test | Result |
+|---|---|---|---|---|---|
+| TC-E-01 | R-17 | available | Accepted | tests/unit/test_booking_rules_unit.py | |
+| TC-E-02 | R-17 | booked | Accepted | tests/unit/test_booking_rules_unit.py | |
+| TC-E-03 | R-17 | under_maintenance | Refused: "cannot be booked while it is under maintenance" | tests/unit/test_booking_rules_unit.py | |
+| TC-E-04 | R-17 | out_of_service | Refused: "cannot be booked while it is out of service" | tests/unit/test_booking_rules_unit.py | |
+| TC-E-05 | R-17 | The equipment list on the booking form | Only available and booked equipment is offered | tests/integration/test_booking_pages.py | |
+
+## E. State transition: equipment status (R5.2 to R5.4)
+
+State diagram drawn from R5.2:
+
+```mermaid
+stateDiagram-v2
+    [*] --> available
+    available --> booked
+    available --> under_maintenance
+    available --> out_of_service
+    booked --> available
+    booked --> under_maintenance
+    under_maintenance --> available
+    under_maintenance --> out_of_service
+    out_of_service --> under_maintenance
+```
+
+All 16 pairs of statuses are tested: the 8 arrows (allowed), the 4 missing arrows (refused) and the 4 changes to the same status (refused). Unit level: `is_allowed_transition()` and `change_status()` in `app/status.py`; automated test `tests/unit/test_status_rules_unit.py`. S-18 to S-22 are integration tests in `tests/integration/test_status_pages.py`.
+
+| Test ID | Risk | From | To | Expected | Result |
+|---|---|---|---|---|---|
+| TC-S-01 | R-23 | available | booked | Allowed | |
+| TC-S-02 | R-23 | available | under_maintenance | Allowed | |
+| TC-S-03 | R-23 | available | out_of_service | Allowed | |
+| TC-S-04 | R-23 | booked | available | Allowed | |
+| TC-S-05 | R-23 | booked | under_maintenance | Allowed | |
+| TC-S-06 | R-23 | under_maintenance | available | Allowed | |
+| TC-S-07 | R-23 | under_maintenance | out_of_service | Allowed | |
+| TC-S-08 | R-23 | out_of_service | under_maintenance | Allowed | |
+| TC-S-09 | R-23 | booked | out_of_service | Refused: "cannot change from booked to out of service"; status unchanged | |
+| TC-S-10 | R-23 | under_maintenance | booked | Refused; status unchanged | |
+| TC-S-11 | R-23 | out_of_service | available | Refused; status unchanged | |
+| TC-S-12 | R-23 | out_of_service | booked | Refused; status unchanged | |
+| TC-S-13 | R-23 | available | available | Refused: "is already available" | |
+| TC-S-14 | R-23 | booked | booked | Refused: "is already booked" | |
+| TC-S-15 | R-23 | under_maintenance | under_maintenance | Refused: "is already under maintenance" | |
+| TC-S-16 | R-23 | out_of_service | out_of_service | Refused: "is already out of service" | |
+| TC-S-17 | R-09 | available | `broken` (not a status) | Refused: "is not a valid status" | |
+| TC-S-18 | R-24 | Staff changes a status through the page | | 403 Forbidden; status unchanged | |
+| TC-S-19 | R-24 | Technician changes a status through the page | | Changed; success message | |
+| TC-S-20 | R-24 | Logged-out user changes a status | | Sent to the login page; status unchanged | |
+| TC-S-21 | R-23 | Status change for equipment that does not exist | | 404 Not Found | |
+| TC-S-22 | R-24 | Staff opens the status page | | Statuses shown; no change controls | |
+
+## F. Page access and login (R6.1 to R6.5)
+
+Integration level. Automated test: `tests/integration/test_roles_pages.py`.
+
+| Test ID | Risk | Test | Expected | Result |
+|---|---|---|---|---|
+| TC-P-01 | R-01 | Admin opens `/users/` | 200 OK | |
+| TC-P-02 | R-01 | Technician opens `/users/` | 403 Forbidden | |
+| TC-P-03 | R-01 | Staff opens `/users/` | 403 Forbidden | |
+| TC-P-04 | R-02 | Logged-out user opens `/users/` | Sent to `/login?next=...` | |
+| TC-P-05 | R-02 | Correct email and password | Logged in; welcome message shown | |
+| TC-P-06 | R-03 | Existing email, wrong password | 401; "Invalid email or password" | |
+| TC-P-07 | R-08 | Email typed in capitals with spaces around it | Logged in (email is not case-sensitive) | |
+| TC-P-08 | R-08 | Admin adds a valid user through the form | User created and listed | |
+| TC-P-09 | R-09 | Admin adds a user with role `superadmin` through the form | 400; "Choose a valid role."; no user created | |
+
+## G. Booking pages (R2.1, R2.5 to R2.8)
+
+Integration level. Automated test: `tests/integration/test_booking_pages.py`.
+
+| Test ID | Risk | Test | Expected | Result |
+|---|---|---|---|---|
+| TC-G-01 | R-13 | Staff books available equipment tomorrow | Booking created; success message | |
+| TC-G-02 | R-13 | Same equipment, overlapping time | 400; "already booked" | |
+| TC-G-03 | R-21 | Purpose of 200 characters | Accepted | |
+| TC-G-04 | R-21 | Purpose of 201 characters | 400; "at most 200 characters" | |
+| TC-G-05 | R-21 | Invalid date (e.g. 2026-13-01) | 400; "Enter a valid date, start time and end time." | |
+| TC-G-06 | R-21 | Equipment ID that is not a number | 400; "Choose a piece of equipment." | |
+| TC-G-07 | R-18 | Staff cancels their own booking | Status becomes cancelled | |
+| TC-G-08 | R-18 | Cancelling an already cancelled booking | "This booking is already cancelled." | |
+| TC-G-09 | R-19 | Admin cancels another user's booking | Allowed | |
+
+## H. Security tests (from the threat model)
+
+Integration level. Automated test: `tests/integration/test_security_pages.py`.
+
+| Test ID | Risk | STRIDE | Test | Expected | Result |
+|---|---|---|---|---|---|
+| TC-SEC-01 | R-19 | T, E | Staff sends a cancel request for another user's booking | 403; that booking stays active | |
+| TC-SEC-02 | R-23 | T | Technician sends a refused status change directly (bypassing the dropdown) | Refused; status unchanged | |
+| TC-SEC-03 | R-24 | E | Staff sends a status change directly | 403; status unchanged | |
+| TC-SEC-04 | R-29 | S | Login with `?next=https://evil.example` | Sent to the home page, not the outside site | |
+| TC-SEC-05 | R-29 | S | Login with `?next=//evil.example` | Sent to the home page | |
+| TC-SEC-06 | R-30 | T | Logout by GET request | 405 Method Not Allowed; still logged in | |
+| TC-SEC-07 | R-28 | T | Login form submitted without a CSRF token (CSRF protection switched on) | 400; not logged in | |
+| TC-SEC-08 | R-03 | I | Wrong password vs unknown email | Same message and same status (401) | |
+| TC-SEC-09 | R-20 | I | Staff opens the booking list | Only their own bookings are shown; no "Booked by" column | |
+| TC-SEC-10 | R-02 | E | Logged-out user opens `/status/`, `/bookings/` and `/bookings/new` | Sent to the login page | |
+
+## I. Smoke tests
+
+Quick checks that the main pages open. Automated test: `tests/integration/test_smoke_pages.py`.
+
+| Test ID | Test | Expected | Result |
+|---|---|---|---|
+| TC-SM-01 | Open the login page | 200 OK | |
+| TC-SM-02 | Logged in: open Equipment status | 200 OK | |
+| TC-SM-03 | Logged in: open Bookings | 200 OK | |
+| TC-SM-04 | Logged in: open Book equipment | 200 OK | |
+
+## J. Known issues (tests written before the fix, marked xfail)
+
+| Test ID | Requirement | Risk | Issue | Test | Expected after the fix | Automated test | Before fix | After fix |
+|---|---|---|---|---|---|---|---|---|
+| TC-K-01 | R6.6 | R-04 | #7 | 5 wrong passwords, then the correct one | Login refused: "temporarily locked" | tests/integration/test_roles_pages.py | | |
+| TC-K-02 | R8.2 | R-10 | #16 | Failed login, then read the log | The full email does not appear in the log | tests/integration/test_roles_pages.py | | |
+| TC-K-03 | R8.1 | R-11 | #10 | Technician changes a status | An audit record shows who made the change and which equipment | tests/integration/test_status_pages.py | | |
