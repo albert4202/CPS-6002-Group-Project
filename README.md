@@ -82,6 +82,13 @@ Run `flask --app app seed` first. Then log in with any sample user and the
 
 What each role can do is listed in `docs/requirements.md` (R6.2).
 
+## Features so far
+
+- **Log in / log out**, with a menu that depends on the user's role
+- **Users** (admins): list users and add a user
+- **Equipment status** (all logged-in users can view; admins and technicians can
+  change): status changes follow the rules in `docs/requirements.md` (R5.2)
+
 ## Run the tests
 
 ```
@@ -122,6 +129,7 @@ app/                 application code
   permissions.py     who can do what (one table of role permissions)
   auth.py            log in and log out
   users.py           user management (admins only)
+  status.py          equipment status rules and status page
   errors.py          error pages
   seed.py            init-db and seed commands, synthetic sample data
   routes.py          general pages (home, health check)

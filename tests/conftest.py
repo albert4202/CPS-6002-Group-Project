@@ -8,7 +8,7 @@ import pytest
 
 from app import create_app
 from app.extensions import db
-from app.models import User
+from app.models import Equipment, User
 from config import TestConfig
 
 # Password for the test users below. It only exists inside the temporary
@@ -47,6 +47,29 @@ def users(app):
         user.set_password(TEST_PASSWORD)
         db.session.add(user)
         created[role] = user
+    db.session.commit()
+    return created
+
+
+@pytest.fixture
+def equipment(app):
+    """One piece of equipment in each status.
+
+    Use as equipment["available"], equipment["booked"],
+    equipment["under_maintenance"] or equipment["out_of_service"].
+    """
+    created = {}
+    for number, status in enumerate(
+        ("available", "booked", "under_maintenance", "out_of_service"), start=1
+    ):
+        item = Equipment(
+            asset_tag=f"TEST-{number:03d}",
+            name=f"Test equipment {number}",
+            location="Test Lab",
+            status=status,
+        )
+        db.session.add(item)
+        created[status] = item
     db.session.commit()
     return created
 
