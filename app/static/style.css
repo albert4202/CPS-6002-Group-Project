@@ -168,3 +168,34 @@ td {
   padding: 0.5rem;
   border-bottom: 1px solid #cccccc;
 }
+
+/* ---------- Status page ---------- */
+
+.flash-error {
+  border-color: #b00020;
+  background: #fdecee;
+}
+
+/* Hidden on screen but still read out by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid #505a5f;
+  font-weight: bold;
+}
+
+.status-available { background: #edf7ed; }
+.status-booked { background: #eef2f8; }
+.status-under_maintenance { background: #fff4e5; }
+.status-out_of_service { background: #fdecee; }

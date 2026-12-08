@@ -25,11 +25,13 @@ def create_app(config_class=Config):
     from app.permissions import can
     from app.routes import bp as main_bp
     from app.seed import register_commands
+    from app.status import bp as status_bp
     from app.users import bp as users_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(users_bp)
+    app.register_blueprint(status_bp)
     register_error_handlers(app)
     register_commands(app)
 

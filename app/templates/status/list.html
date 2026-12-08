@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Equipment status | Lab Equipment System{% endblock %}
+
+{% block content %}
+  <h1>Equipment status</h1>
+
+  {% if can_change %}
+    <p>Choose a new status and select <strong>Change</strong>. Only changes allowed by the
+       status rules are offered.</p>
+  {% endif %}
+
+  <table data-testid="status-table">
+    <caption>Current status of all equipment</caption>
+    <thead>
+      <tr>
+        <th scope="col">Asset tag</th>
+        <th scope="col">Name</th>
+        <th scope="col">Location</th>
+        <th scope="col">Status</th>
+        {% if can_change %}<th scope="col">Change status</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in equipment %}
+        <tr data-testid="status-row-{{ item.asset_tag }}">
+          <td>{{ item.asset_tag }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.location }}</td>
+          <td><span class="status status-{{ item.status }}"
+                    data-testid="status-{{ item.asset_tag }}">{{ labels[item.status] }}</span></td>
+          {% if can_change %}
+            <td>
+              {% set options = next_statuses(item.status) %}
+              {% if options %}
+                <form method="post" action="{{ url_for('status.update_status', equipment_id=item.id) }}"
+                      class="inline-form">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <label for="status-select-{{ item.id }}" class="visually-hidden">
+                    New status for {{ item.asset_tag }}
+                  </label>
+                  <select id="status-select-{{ item.id }}" name="status"
+                          data-testid="status-select-{{ item.asset_tag }}">
+                    {% for option in options %}
+                      <option value="{{ option }}">{{ labels[option] }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" data-testid="status-change-{{ item.asset_tag }}">Change</button>
+                </form>
+              {% endif %}
+            </td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
