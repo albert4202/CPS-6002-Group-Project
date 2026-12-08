@@ -68,3 +68,103 @@ textarea:focus {
   outline: 3px solid #ffbf47;
   outline-offset: 2px;
 }
+
+/* ---------- Account area and navigation ---------- */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Messages ---------- */
+
+.flash {
+  padding: 0.75rem 1rem;
+  border-left: 5px solid #1f3864;
+  background: #eef2f8;
+}
+
+.flash-success {
+  border-color: #2e7d32;
+  background: #edf7ed;
+}
+
+.error,
+.field-error {
+  color: #b00020;
+  font-weight: bold;
+}
+
+/* ---------- Forms ---------- */
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem;
+  font: inherit;
+  border: 2px solid #505a5f;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] {
+  border-color: #b00020;
+}
+
+button,
+.button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: #ffffff;
+  background: #1f3864;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ---------- Tables ---------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #cccccc;
+}

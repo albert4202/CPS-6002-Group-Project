@@ -8,4 +8,13 @@
     Manage equipment across the university's teaching and research laboratories:
     inventory, bookings, fault reports and maintenance.
   </p>
+
+  {% if current_user.is_authenticated %}
+    <p data-testid="welcome">
+      You are logged in as <strong>{{ current_user.name }}</strong>
+      with the <strong>{{ current_user.role }}</strong> role.
+    </p>
+  {% else %}
+    <p><a href="{{ url_for('auth.login') }}">Log in</a> to use the system.</p>
+  {% endif %}
 {% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Add user | Lab Equipment System{% endblock %}
+
+{% macro field_error(name) %}
+  {% if errors.get(name) %}
+    <p class="field-error" id="{{ name }}-error" data-testid="error-{{ name }}">{{ errors[name] }}</p>
+  {% endif %}
+{% endmacro %}
+
+{% block content %}
+  <h1>Add user</h1>
+
+  {% if errors %}
+    <p class="error" role="alert" data-testid="form-errors">Please correct the errors below.</p>
+  {% endif %}
+
+  <form method="post" novalidate data-testid="new-user-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" value="{{ form.name }}" required
+             {% if errors.get('name') %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
+      {{ field_error('name') }}
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="{{ form.email }}" required
+             {% if errors.get('email') %}aria-invalid="true" aria-describedby="email-error"{% endif %}>
+      {{ field_error('email') }}
+    </div>
+
+    <div class="field">
+      <label for="role">Role</label>
+      <select id="role" name="role"
+              {% if errors.get('role') %}aria-invalid="true" aria-describedby="role-error"{% endif %}>
+        {% for role in roles %}
+          <option value="{{ role }}" {% if role == form.role %}selected{% endif %}>{{ role }}</option>
+        {% endfor %}
+      </select>
+      {{ field_error('role') }}
+    </div>
+
+    <div class="field">
+      <label for="password">Password (at least 8 characters)</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" required
+             {% if errors.get('password') %}aria-invalid="true" aria-describedby="password-error"{% endif %}>
+      {{ field_error('password') }}
+    </div>
+
+    <button type="submit" id="create-user-submit">Create user</button>
+    <a href="{{ url_for('users.list_users') }}">Cancel</a>
+  </form>
+{% endblock %}

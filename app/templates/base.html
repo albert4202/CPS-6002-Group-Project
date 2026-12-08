@@ -13,12 +13,36 @@
     <p class="site-name">Lab Equipment System</p>
     <nav aria-label="Main">
       <ul>
-        <li><a href="{{ url_for('main.index') }}">Home</a></li>
+        <li><a href="{{ url_for('main.index') }}" data-testid="nav-home">Home</a></li>
+        {% if can('manage_users') %}
+          <li><a href="{{ url_for('users.list_users') }}" data-testid="nav-users">Users</a></li>
+        {% endif %}
       </ul>
     </nav>
+    <div class="account">
+      {% if current_user.is_authenticated %}
+        <span data-testid="current-user">{{ current_user.name }} ({{ current_user.role }})</span>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="link-button" data-testid="logout-button">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" data-testid="nav-login">Log in</a>
+      {% endif %}
+    </div>
   </header>
 
   <main id="main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for category, message in messages %}
+            <p class="flash flash-{{ category }}" role="status" data-testid="flash-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
     {% block content %}{% endblock %}
   </main>
 
