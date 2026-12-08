@@ -5,6 +5,7 @@ Each class is one table. See docs/data-model.md for a diagram.
 
 from datetime import datetime
 
+from flask_login import UserMixin
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.extensions import db
@@ -18,7 +19,9 @@ FAULT_STATUSES = ("open", "in_progress", "resolved")
 MAINTENANCE_STATUSES = ("scheduled", "in_progress", "completed", "cancelled")
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
+    """UserMixin adds what Flask-Login needs, e.g. is_authenticated and get_id()."""
+
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
