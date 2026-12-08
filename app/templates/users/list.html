@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Users | Lab Equipment System{% endblock %}
+
+{% block content %}
+  <h1>Users</h1>
+
+  <p><a href="{{ url_for('users.new_user') }}" class="button" data-testid="add-user-link">Add user</a></p>
+
+  <table data-testid="users-table">
+    <caption>All users and their roles</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Role</th>
+        <th scope="col">Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+        <tr data-testid="user-row">
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
+          <td>{{ user.created_at.strftime('%d %b %Y') }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

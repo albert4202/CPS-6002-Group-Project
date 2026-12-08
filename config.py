@@ -18,6 +18,11 @@ class Config:
     # Flask's "instance" folder, which is git-ignored.
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", "sqlite:///lab.db")
 
+    # Session cookie: not readable by JavaScript (Flask's default) and not sent
+    # with requests that come from other websites.
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+
     TESTING = False
 
 
@@ -28,3 +33,6 @@ class TestConfig(Config):
     # A fresh, empty database in memory for every test: fast, and it never
     # touches the real database file.
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    # CSRF tokens are switched off so tests can submit forms directly.
+    # To test the CSRF protection itself, create the app with this set to True.
+    WTF_CSRF_ENABLED = False
