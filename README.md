@@ -88,6 +88,9 @@ What each role can do is listed in `docs/requirements.md` (R6.2).
 - **Users** (admins): list users and add a user
 - **Equipment status** (all logged-in users can view; admins and technicians can
   change): status changes follow the rules in `docs/requirements.md` (R5.2)
+- **Bookings** (all logged-in users): book available equipment for up to 8 hours
+  without clashing with other bookings, see and cancel your own bookings; admins
+  see and can cancel all bookings (R2.1 to R2.8)
 
 ## Run the tests
 
@@ -130,6 +133,7 @@ app/                 application code
   auth.py            log in and log out
   users.py           user management (admins only)
   status.py          equipment status rules and status page
+  booking.py         booking rules (clash checks) and booking pages
   errors.py          error pages
   seed.py            init-db and seed commands, synthetic sample data
   routes.py          general pages (home, health check)
