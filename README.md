@@ -119,6 +119,21 @@ pytest --cov=app --cov-report=term-missing
 ruff check .
 ```
 
+## End-to-end tests (Cypress with Cucumber)
+
+The Gherkin scenarios in `cypress/e2e/*.feature` run in a real browser. Each
+scenario starts with fresh sample data (the `seed` command), so scenarios do not
+affect each other. Needs Node.js 20, 22 or 24.
+
+1. Install once: `npm install` (downloads Cypress the first time).
+2. In one terminal, with the virtual environment active, start the app:
+   `python -m flask --app app run`
+3. In a second terminal, also with the virtual environment active, run:
+   - `npx cypress run --browser chrome` (or `--browser edge`)
+   - or `npx cypress open` to watch the scenarios run step by step
+
+A Cucumber HTML report is written to `cypress/reports/cucumber-report.html`.
+
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every pull request into `main` and every
@@ -128,6 +143,7 @@ push to `main`:
 2. **Tests**: `pytest` with coverage (runs only if linting passes)
 3. **Security scans**: Bandit checks our code for common security problems and
    pip-audit checks our packages for known vulnerabilities (runs after linting)
+4. **E2E tests**: the Gherkin scenarios run in Chrome with Cypress (runs after the tests pass)
 
 Test results (`junit.xml`), coverage and security reports are saved as
 downloadable artifacts on each run, under the repository's **Actions** tab.
@@ -154,6 +170,7 @@ app/                 application code
   routes.py          general pages (home, health check)
   templates/         HTML templates
   static/            CSS
+cypress/             end-to-end tests: .feature files (Gherkin) and step definitions
 tests/               automated tests
   conftest.py        shared test fixtures
   unit/              tests of single rules (functions)
