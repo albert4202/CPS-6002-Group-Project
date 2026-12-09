@@ -7,6 +7,7 @@ time it is called. Tests use this to get a fresh app with test settings.
 from flask import Flask
 from flask_login import current_user
 
+from app.equipment import bp as equipment_bp
 from app.extensions import csrf, db, login_manager
 from config import Config
 
@@ -34,6 +35,7 @@ def create_app(config_class=Config):
     app.register_blueprint(users_bp)
     app.register_blueprint(status_bp)
     app.register_blueprint(bookings_bp)
+    app.register_blueprint(equipment_bp)
     register_error_handlers(app)
     register_commands(app)
 

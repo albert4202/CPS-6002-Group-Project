@@ -20,10 +20,15 @@ instance/
 .coverage
 htmlcov/
 coverage.xml
-reports/
+/reports/
 
 # Editors and OS files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Mutation testing and test/performance output
+/mutants/
+/reports/
+/perf.db

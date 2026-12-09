@@ -4,8 +4,8 @@ Detailed requirements for the Laboratory Equipment and Maintenance Management
 System, based on the eight areas in the assessment brief. Each requirement has
 an ID so that risks and tests can refer to it (traceability).
 
-Sections for inventory (R1), fault reporting (R3), maintenance (R4),
-reporting (R7) and data management (R8) are added as those features are built.
+Sections for booking (R2) and data management (R8) are added as those
+features are built.
 
 ## R6 User roles and access
 
@@ -57,3 +57,5 @@ In the code, this table is `PERMISSIONS` in `app/permissions.py`.
 
 - R8.1 Status changes, bookings, cancellations, user creation and logins are recorded in a lasting audit trail showing who did what and when. (Added after review finding)
 - R8.2 Logs must not contain the full email address or password typed at login. (Added after review finding)
+
+## R1 Equipment inventory and search

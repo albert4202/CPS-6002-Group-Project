@@ -23,6 +23,9 @@
         {% if can('manage_users') %}
           <li><a href="{{ url_for('users.list_users') }}" data-testid="nav-users">Users</a></li>
         {% endif %}
+        {% if can('view_equipment') %}
+          <li><a href="{{ url_for('equipment.list_equipment') }}" data-testid="nav-equipment">Equipment</a></li>
+        {% endif %}
       </ul>
     </nav>
     <div class="account">
