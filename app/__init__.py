@@ -8,6 +8,7 @@ from flask import Flask
 from flask_login import current_user
 
 from app.extensions import csrf, db, login_manager
+from app.logging_setup import init_logging
 from config import Config
 
 
@@ -15,6 +16,7 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
+    init_logging(app)
     db.init_app(app)
     login_manager.init_app(app)
     csrf.init_app(app)
