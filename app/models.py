@@ -30,6 +30,9 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(256), nullable=False)
     role = db.Column(db.String(20), nullable=False, default="staff")
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.now)
+    # Account lockout (R6.6)
+    failed_logins = db.Column(db.Integer, nullable=False, default=0)
+    locked_until = db.Column(db.DateTime, nullable=True)
 
     bookings = db.relationship("Booking", back_populates="user")
     fault_reports = db.relationship("FaultReport", back_populates="reported_by")
