@@ -182,6 +182,7 @@ Integration level. Automated test: `tests/integration/test_booking_pages.py`.
 | TC-G-07 | R-18 | Staff cancels their own booking | Status becomes cancelled | |
 | TC-G-08 | R-18 | Cancelling an already cancelled booking | "This booking is already cancelled." | |
 | TC-G-09 | R-19 | Admin cancels another user's booking | Allowed | |
+| TC-G-10 | R-22 | Clash check and save run while the booking lock is held (white-box, issue #22) | Check runs inside the lock, exactly 1 booking saved | |
 
 ## H. Security tests (from the threat model)
 
