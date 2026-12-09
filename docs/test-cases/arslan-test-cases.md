@@ -191,7 +191,7 @@ Integration level. Automated test: `tests/integration/test_security_pages.py`.
 |---|---|---|---|---|---|
 | TC-SEC-01 | R-19 | T, E | Staff sends a cancel request for another user's booking | 403; that booking stays active | |
 | TC-SEC-02 | R-23 | T | Technician sends a refused status change directly (bypassing the dropdown) | Refused; status unchanged | |
-| TC-SEC-03 | R-24 | E | Staff sends a status change directly | 403; status unchanged | |
+| TC-SEC-03 | R-24 | E | Staff sends a status change directly | Same check as TC-S-18, automated there | |
 | TC-SEC-04 | R-29 | S | Login with `?next=https://evil.example` | Sent to the home page, not the outside site | |
 | TC-SEC-05 | R-29 | S | Login with `?next=//evil.example` | Sent to the home page | |
 | TC-SEC-06 | R-30 | T | Logout by GET request | 405 Method Not Allowed; still logged in | |
