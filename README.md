@@ -134,6 +134,14 @@ affect each other. Needs Node.js 20, 22 or 24.
 
 A Cucumber HTML report is written to `cypress/reports/cucumber-report.html`.
 
+## Performance tests (JMeter)
+
+`perf/load-test.jmx` (10, 50 and 100 users opening the main pages) and
+`perf/double-booking.jmx` (many users booking the same slot at the same moment)
+run with Apache JMeter 5.6.3 against the app served by waitress. The method,
+hypotheses, commands and results are in `docs/performance-test-plan.md`;
+`perf/summarise_results.py` turns JMeter's result files into tables.
+
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every pull request into `main` and every
@@ -171,6 +179,7 @@ app/                 application code
   templates/         HTML templates
   static/            CSS
 cypress/             end-to-end tests: .feature files (Gherkin) and step definitions
+perf/                JMeter test plans and result helpers
 tests/               automated tests
   conftest.py        shared test fixtures
   unit/              tests of single rules (functions)
