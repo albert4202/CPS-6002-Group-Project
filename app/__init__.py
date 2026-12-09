@@ -10,6 +10,7 @@ from flask_login import current_user
 from app.equipment import bp as equipment_bp
 from app.extensions import csrf, db, login_manager
 from app.faults import bp as faults_bp
+from app.maintenance import bp as maintenance_bp
 from config import Config
 
 
@@ -38,6 +39,7 @@ def create_app(config_class=Config):
     app.register_blueprint(bookings_bp)
     app.register_blueprint(equipment_bp)
     app.register_blueprint(faults_bp)
+    app.register_blueprint(maintenance_bp)
     register_error_handlers(app)
     register_commands(app)
 

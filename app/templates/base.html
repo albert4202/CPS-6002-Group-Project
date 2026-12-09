@@ -29,6 +29,9 @@
                 {% if can('report_fault') %}
           <li><a href="{{ url_for('faults.list_faults') }}" data-testid="nav-faults">Faults</a></li>
         {% endif %}
+                {% if can('manage_maintenance') %}
+          <li><a href="{{ url_for('maintenance.list_tasks') }}" data-testid="nav-maintenance">Maintenance</a></li>
+        {% endif %}
       </ul>
     </nav>
     <div class="account">
