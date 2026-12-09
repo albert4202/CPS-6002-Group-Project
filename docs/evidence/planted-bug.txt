@@ -1,0 +1,102 @@
+============================= test session starts =============================
+collecting ... collected 19 items
+
+tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-01] FAILED [  5%]
+tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-02] FAILED [ 10%]
+tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-03] PASSED [ 15%]
+tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-04] PASSED [ 21%]
+tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-05] PASSED [ 26%]
+tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-06] PASSED [ 31%]
+tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-07] PASSED [ 36%]
+tests/unit/test_booking_rules_unit.py::test_time_rules[TC-B-08] PASSED   [ 42%]
+tests/unit/test_booking_rules_unit.py::test_time_rules[TC-B-09] PASSED   [ 47%]
+tests/unit/test_booking_rules_unit.py::test_time_rules[TC-B-10] PASSED   [ 52%]
+tests/unit/test_booking_rules_unit.py::test_time_rules[TC-B-11] PASSED   [ 57%]
+tests/unit/test_booking_rules_unit.py::test_time_rules[TC-B-12] PASSED   [ 63%]
+tests/unit/test_booking_rules_unit.py::test_time_rules[TC-B-13] PASSED   [ 68%]
+tests/unit/test_booking_rules_unit.py::test_time_rules[TC-B-14] PASSED   [ 73%]
+tests/unit/test_booking_rules_unit.py::test_tc_b_15_cancelled_booking_does_not_block PASSED [ 78%]
+tests/unit/test_booking_rules_unit.py::test_bookable_statuses[TC-E-01] PASSED [ 84%]
+tests/unit/test_booking_rules_unit.py::test_bookable_statuses[TC-E-02] PASSED [ 89%]
+tests/unit/test_booking_rules_unit.py::test_bookable_statuses[TC-E-03] PASSED [ 94%]
+tests/unit/test_booking_rules_unit.py::test_bookable_statuses[TC-E-04] PASSED [100%]
+
+================================== FAILURES ===================================
+______________________ test_overlap_boundaries[TC-B-01] _______________________
+
+existing_booking = <Equipment TEST-001 (available)>
+start = datetime.datetime(2026, 12, 10, 11, 0)
+end = datetime.datetime(2026, 12, 10, 12, 0), clash = False
+
+    @pytest.mark.parametrize(
+        "start, end, clash",
+        [
+            pytest.param(at(10, 11), at(10, 12), False, id="TC-B-01"),
+            pytest.param(at(10, 9), at(10, 10), False, id="TC-B-02"),
+            pytest.param(at(10, 10, 59), at(10, 12), True, id="TC-B-03"),
+            pytest.param(at(10, 9), at(10, 10, 1), True, id="TC-B-04"),
+            pytest.param(at(10, 10), at(10, 11), True, id="TC-B-05"),
+            pytest.param(at(10, 9), at(10, 12), True, id="TC-B-06"),
+            pytest.param(at(10, 10, 15), at(10, 10, 45), True, id="TC-B-07"),
+        ],
+    )
+    def test_overlap_boundaries(existing_booking, start, end, clash):
+        errors = booking_errors(existing_booking, start, end, now=NOW)
+    
+        if clash:
+            assert len(errors) == 1
+            assert "is already booked from 10:00 to 11:00" in errors[0]
+        else:
+>           assert errors == []
+E           AssertionError: assert ['TEST-001 is...10 Dec 2026.'] == []
+E             
+E             Left contains one more item: 'TEST-001 is already booked from 10:00 to 11:00 on 10 Dec 2026.'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E             - []
+E             + [
+E             +     'TEST-001 is already booked from 10:00 to 11:00 on 10 Dec 2026.',
+E             + ]
+
+tests\unit\test_booking_rules_unit.py:44: AssertionError
+______________________ test_overlap_boundaries[TC-B-02] _______________________
+
+existing_booking = <Equipment TEST-001 (available)>
+start = datetime.datetime(2026, 12, 10, 9, 0)
+end = datetime.datetime(2026, 12, 10, 10, 0), clash = False
+
+    @pytest.mark.parametrize(
+        "start, end, clash",
+        [
+            pytest.param(at(10, 11), at(10, 12), False, id="TC-B-01"),
+            pytest.param(at(10, 9), at(10, 10), False, id="TC-B-02"),
+            pytest.param(at(10, 10, 59), at(10, 12), True, id="TC-B-03"),
+            pytest.param(at(10, 9), at(10, 10, 1), True, id="TC-B-04"),
+            pytest.param(at(10, 10), at(10, 11), True, id="TC-B-05"),
+            pytest.param(at(10, 9), at(10, 12), True, id="TC-B-06"),
+            pytest.param(at(10, 10, 15), at(10, 10, 45), True, id="TC-B-07"),
+        ],
+    )
+    def test_overlap_boundaries(existing_booking, start, end, clash):
+        errors = booking_errors(existing_booking, start, end, now=NOW)
+    
+        if clash:
+            assert len(errors) == 1
+            assert "is already booked from 10:00 to 11:00" in errors[0]
+        else:
+>           assert errors == []
+E           AssertionError: assert ['TEST-001 is...10 Dec 2026.'] == []
+E             
+E             Left contains one more item: 'TEST-001 is already booked from 10:00 to 11:00 on 10 Dec 2026.'
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E             - []
+E             + [
+E             +     'TEST-001 is already booked from 10:00 to 11:00 on 10 Dec 2026.',
+E             + ]
+
+tests\unit\test_booking_rules_unit.py:44: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-01]
+FAILED tests/unit/test_booking_rules_unit.py::test_overlap_boundaries[TC-B-02]
+======================== 2 failed, 17 passed in 2.40s =========================
