@@ -5,6 +5,7 @@ so they can be tested on their own, without going through the web pages.
 """
 
 import logging
+import threading
 from datetime import datetime, timedelta
 
 from flask import (
@@ -27,6 +28,10 @@ bp = Blueprint("bookings", __name__, url_prefix="/bookings")
 
 MAX_BOOKING_HOURS = 8
 PURPOSE_MAX_LENGTH = 200
+# One booking check-and-save at a time. This works for one server process
+# (waitress with several threads); several processes would need a database lock.
+BOOKING_LOCK = threading.Lock()
+
 BOOKABLE_STATUSES = ("available", "booked")
 
 
@@ -123,20 +128,24 @@ def new_booking():
         start = parse_date_time(form["date"], form["start_time"])
         end = parse_date_time(form["date"], form["end_time"])
 
-        errors = booking_errors(equipment, start, end, now=datetime.now())
-        if len(form["purpose"]) > PURPOSE_MAX_LENGTH:
-            errors.append(f"The purpose must be at most {PURPOSE_MAX_LENGTH} characters.")
+        # Check and save under one lock, so two requests cannot both pass the
+        # clash check before either booking is saved (R2.4)
+        with BOOKING_LOCK:
+            errors = booking_errors(equipment, start, end, now=datetime.now())
+            if len(form["purpose"]) > PURPOSE_MAX_LENGTH:
+                errors.append(f"The purpose must be at most {PURPOSE_MAX_LENGTH} characters.")
+            if not errors:
+                booking = Booking(
+                    equipment=equipment,
+                    user=current_user,
+                    start_time=start,
+                    end_time=end,
+                    purpose=form["purpose"],
+                )
+                db.session.add(booking)
+                db.session.commit()
 
         if not errors:
-            booking = Booking(
-                equipment=equipment,
-                user=current_user,
-                start_time=start,
-                end_time=end,
-                purpose=form["purpose"],
-            )
-            db.session.add(booking)
-            db.session.commit()
             record(
                 "booking_created",
                 f"booking {booking.id}: {equipment.asset_tag} "
