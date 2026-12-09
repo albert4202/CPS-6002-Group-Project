@@ -11,6 +11,7 @@ erDiagram
     EQUIPMENT ||--o{ BOOKING : "is booked in"
     EQUIPMENT ||--o{ FAULT_REPORT : has
     EQUIPMENT ||--o{ MAINTENANCE_TASK : needs
+    USER |o--o{ AUDIT_EVENT : "is recorded in"
 
     USER {
         int id PK
@@ -60,6 +61,13 @@ erDiagram
         string status
         datetime completed_at
         datetime created_at
+    }
+    AUDIT_EVENT {
+        int id PK
+        datetime created_at
+        int user_id FK
+        string action
+        string details
     }
 ```
 
