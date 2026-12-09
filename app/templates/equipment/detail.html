@@ -12,6 +12,7 @@
   </dl>
 
   <p class="actions">
+    <a class="button" href="{{ url_for('faults.new_fault', equipment_id=item.id) }}" data-testid="report-fault-link">Report a fault</a>
     {% if can_manage %}
       <a class="button" href="{{ url_for('equipment.edit_equipment', equipment_id=item.id) }}" data-testid="edit-equipment">Edit</a>
     {% endif %}
