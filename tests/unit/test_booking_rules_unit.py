@@ -6,7 +6,6 @@ import pytest
 
 from app.booking import booking_errors
 
-
 NOW = datetime(2026, 12, 9, 9, 0)
 
 
