@@ -20,6 +20,8 @@ erDiagram
         string password_hash
         string role
         datetime created_at
+        int failed_logins
+        datetime locked_until
     }
     EQUIPMENT {
         int id PK
