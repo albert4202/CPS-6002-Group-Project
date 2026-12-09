@@ -1,10 +1,12 @@
-"""Logging in and out (requirements R6.1, R6.3 and R6.4)."""
+"""Logging in and out (requirements R6.1, R6.3, R6.4, R8.1 and R8.2)."""
 
+import logging
 from urllib.parse import urlsplit
 
-from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
+from app.audit import mask_email, record
 from app.extensions import db, login_manager
 from app.models import User
 
@@ -50,10 +52,10 @@ def login():
             # Same message whether the email or the password was wrong, so the
             # page does not reveal which email addresses have accounts.
             error = LOGIN_ERROR
-            current_app.logger.warning("Failed login attempt for email=%r", email)
+            record("failed_login", f"email={mask_email(email)}", level=logging.WARNING)
         else:
             login_user(user)
-            current_app.logger.info("User %s logged in", user.email)
+            record("login", user=user)
             flash(f"Welcome, {user.name}.", "success")
             next_page = request.args.get("next")
             if not is_safe_redirect(next_page):
@@ -67,7 +69,7 @@ def login():
 @bp.route("/logout", methods=["POST"])
 @login_required
 def logout():
-    current_app.logger.info("User %s logged out", current_user.email)
+    record("logout", user=current_user)
     logout_user()
     flash("You have been logged out.", "info")
     return redirect(url_for("main.index"))
