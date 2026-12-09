@@ -10,14 +10,14 @@ def clean_text(data, field):
 
 
 def check_length(errors, field, value, label, minimum, maximum):
-    """Add a validation error if a value is outside its allowed length."""
-    if len(value) < minimum:
-        if minimum == 1:
-            errors[field] = f"{label} is required."
-        else:
-            errors[field] = (
-                f"{label} must be at least {minimum} characters."
-            )
+    """Add an error for `field` if value is empty, too short or too long.
+
+    minimum=0 means the field is optional.
+    """
+    if minimum > 0 and not value:
+        errors[field] = f"{label} is required."
+    elif len(value) < minimum:
+        errors[field] = f"{label} must be at least {minimum} characters."
     elif len(value) > maximum:
         errors[field] = f"{label} must be at most {maximum} characters."
 
@@ -40,3 +40,5 @@ def parse_int(value):
 def today():
     """Today's date. Kept in one place so tests can pass a fixed date instead."""
     return date.today()
+
+

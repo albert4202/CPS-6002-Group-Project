@@ -85,3 +85,13 @@ In the code, this table is `PERMISSIONS` in `app/permissions.py`.
 - R4.6 Task status changes: scheduled to in progress, completed or cancelled; in progress to completed or cancelled. Completed and cancelled are final. Completing records the time.
 - R4.7 Starting a task on available or booked equipment puts it under maintenance. Completing the last open task on equipment that is under maintenance makes it available again.
 - R4.8 The list shows open tasks by default, with filters for overdue and all, a count of overdue tasks, and the number of days each overdue task is late.
+
+
+## R7 Reporting
+
+- R7.1 Admins and technicians can view the report; staff get 403.
+- R7.2 The report shows: equipment count by status, total and percentage in service (available + booked); unresolved faults by severity and total; maintenance tasks by status and total; overdue tasks with days overdue.
+- R7.3 Period: a whole number of days from 1 to 365 (default 30). It covers the last N days including today. Anything else shows an error (HTTP 400) and the default period.
+- R7.4 For the period: number of faults reported, number of tasks completed, and how many were completed on time (on or before the due date) or late.
+- R7.5 The report can be downloaded as CSV with the same figures.
+- R7.6 Each total equals the sum of its rows. Every status/severity is listed, including those with 0.

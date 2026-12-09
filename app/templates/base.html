@@ -32,6 +32,9 @@
                 {% if can('manage_maintenance') %}
           <li><a href="{{ url_for('maintenance.list_tasks') }}" data-testid="nav-maintenance">Maintenance</a></li>
         {% endif %}
+                {% if can('view_reports') %}
+          <li><a href="{{ url_for('reports.summary') }}" data-testid="nav-reports">Reports</a></li>
+        {% endif %}
       </ul>
     </nav>
     <div class="account">
