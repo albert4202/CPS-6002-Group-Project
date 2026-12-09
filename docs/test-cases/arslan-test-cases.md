@@ -218,3 +218,19 @@ Quick checks that the main pages open. Automated test: `tests/integration/test_s
 | TC-K-01 | R6.6 | R-04 | #7 | 5 wrong passwords, then the correct one | Login refused: "temporarily locked" | tests/integration/test_roles_pages.py | | |
 | TC-K-02 | R8.2 | R-10 | #16 | Failed login, then read the log | The full email does not appear in the log | tests/integration/test_roles_pages.py | | |
 | TC-K-03 | R8.1 | R-11 | #10 | Technician changes a status | An audit record shows who made the change and which equipment | tests/integration/test_status_pages.py | | |
+
+## K. Account lockout (R6.6)
+
+Integration level, `tests/integration/test_lockout_pages.py`. TC-K-01 (5 failures, then locked) is the original known-issue test, now the regression test for #7.
+
+| Test ID | Risk | Test | Technique | Expected | Result |
+|---|---|---|---|---|---|
+| TC-L-01 | R-04 | 4 wrong passwords, then the correct one | BVA (limit - 1) | Logged in | |
+| TC-L-02 | R-04 | 4 wrong, correct, log out, 4 wrong, correct | State (count resets) | Logged in (never 5 in a row) | |
+| TC-L-03 | R-04 | 5 wrong passwords | BVA (lock length) | Locked until 15 minutes after the 5th failure | |
+| TC-L-04 | R-04 | Lock ended 1 second ago | BVA (just after the end) | Logged in | |
+| TC-L-05 | R-04 | Lock ends in 30 seconds | BVA (just before the end) | "This account is temporarily locked. Try again later." | |
+| TC-L-06 | R-04 | Wrong password while locked | Error guessing | Locked message, not "Invalid email or password" | |
+| TC-L-07 | R-04 | Another account after one is locked | EP | Logs in normally | |
+| TC-L-08 | R-11 | 5 wrong passwords | | Audit event `account_locked` | |
+| TC-L-09 | R-03 | 6 failures with an unknown email | Error guessing | Normal "Invalid email or password"; nothing locked | |

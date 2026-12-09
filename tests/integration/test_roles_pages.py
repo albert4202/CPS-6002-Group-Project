@@ -87,7 +87,7 @@ def test_tc_p_09_invalid_role_is_refused(client, users, login):
     assert User.query.filter_by(email="new.person@test.example").first() is None
 
 
-@pytest.mark.xfail(reason="Known issue #7: no lockout after failed logins (R6.6)", strict=True)
+# Regression test for #7
 def test_tc_k_01_account_locked_after_5_failed_logins(users, login):
     for _ in range(5):
         login("staff@test.example", "wrong-password")
