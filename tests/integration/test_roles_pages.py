@@ -98,7 +98,7 @@ def test_tc_k_01_account_locked_after_5_failed_logins(users, login):
     assert b"This account is temporarily locked. Try again later." in response.data
 
 
-@pytest.mark.xfail(reason="Known issue #16: typed email written to the log (R8.2)", strict=True)
+# Regression test for #16
 def test_tc_k_02_failed_login_does_not_log_full_email(users, login, caplog):
     login("staff@test.example", "wrong-password")
 

@@ -60,3 +60,33 @@ jobs:
         with:
           name: test-reports
           path: reports/
+
+  security:
+    name: Security scans (Bandit, pip-audit)
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Bandit (security problems in our code)
+        run: |
+          mkdir -p reports
+          bandit -r app | tee reports/bandit.txt
+
+      - name: pip-audit (known vulnerabilities in our packages)
+        run: pip-audit -r requirements.txt | tee reports/pip-audit.txt
+
+      - name: Save security reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: security-reports
+          path: reports/

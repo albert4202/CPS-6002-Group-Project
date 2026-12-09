@@ -4,12 +4,12 @@ The booking rules are plain functions (overlaps, find_clash, booking_errors)
 so they can be tested on their own, without going through the web pages.
 """
 
+import logging
 from datetime import datetime, timedelta
 
 from flask import (
     Blueprint,
     abort,
-    current_app,
     flash,
     redirect,
     render_template,
@@ -18,6 +18,7 @@ from flask import (
 )
 from flask_login import current_user
 
+from app.audit import record
 from app.extensions import db
 from app.models import Booking, Equipment
 from app.permissions import can, permission_required
@@ -136,9 +137,11 @@ def new_booking():
             )
             db.session.add(booking)
             db.session.commit()
-            current_app.logger.info(
-                "Booking %s created: %s %s to %s by %s",
-                booking.id, equipment.asset_tag, start, end, current_user.email,
+            record(
+                "booking_created",
+                f"booking {booking.id}: {equipment.asset_tag} "
+                f"{start:%Y-%m-%d %H:%M} to {end:%H:%M}",
+                user=current_user,
             )
             flash(
                 f"Booked {equipment.asset_tag} on {start:%d %b %Y} "
@@ -165,8 +168,11 @@ def cancel_booking(booking_id):
         current_user, "cancel_any_booking"
     )
     if not allowed:
-        current_app.logger.warning(
-            "Refused cancel of booking %s by %s (not the owner)", booking.id, current_user.email
+        record(
+            "cancel_refused",
+            f"booking {booking.id}: not the owner",
+            user=current_user,
+            level=logging.WARNING,
         )
         abort(403)
 
@@ -175,7 +181,11 @@ def cancel_booking(booking_id):
     else:
         booking.status = "cancelled"
         db.session.commit()
-        current_app.logger.info("Booking %s cancelled by %s", booking.id, current_user.email)
+        record(
+            "booking_cancelled",
+            f"booking {booking.id}: {booking.equipment.asset_tag}",
+            user=current_user,
+        )
         flash(f"Booking for {booking.equipment.asset_tag} cancelled.", "success")
 
     return redirect(url_for("bookings.list_bookings"))
