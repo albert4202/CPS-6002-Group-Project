@@ -81,7 +81,7 @@ type perf\results\race-counts.txt
 | | Runs with more than 1 booking saved | Most bookings saved in one run | Errors (other than 400) |
 |---|---|---|---|
 | Before the fix | 8 of 10 | 4 | None |
-| After the fix | | | |
+| After the fix | 0 of 10 | 1 | None |
 
 ## 6. Limitations
 
